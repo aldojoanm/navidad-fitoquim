@@ -1,11 +1,11 @@
 import { defineConfig } from "vite";
 
 /* WhatsApp necesita la imagen de vista previa con dirección completa (https://…).
-   No se usa la URL de Netlify: ahí figura un dominio propio que no existe;
+   Dominio de la invitación (apunta al sitio de Netlify);
    para otro dominio, definir SITIO_URL=https://tu-dominio antes de "npm run build". */
 const sitio = (
   process.env.SITIO_URL ||
-    "https://navidad-fitoquim.netlify.app"
+    "https://navidad-fitoquim.publicomagencia.com"
 ).replace(/\/$/, "");
 
 export default defineConfig({
