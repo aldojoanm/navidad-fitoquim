@@ -5,43 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#021b36" />
   <title>Cena de Navidad 2026 · Fitoquim</title>
-  <meta name="description" content="Plan de vuelo: Navidad 2026. Te esperamos el sábado 19 de diciembre a las 19:00." />
+  <meta name="description" content="Fórmula Navidad 2026: el ingrediente que hace la diferencia es el equipo. Sábado 19 de diciembre, 19:00." />
   <meta property="og:title" content="Cena de Navidad 2026 · Fitoquim" />
-  <meta property="og:description" content="Plan de vuelo: Navidad 2026. Sábado 19 de diciembre, 19:00." />
+  <meta property="og:description" content="Fórmula Navidad 2026. Sábado 19 de diciembre, 19:00." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Fitoquim" />
   <meta property="og:image" content="%SITIO%/og-navidad.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Dron de Fitoquim dibujando un árbol de Navidad. Cena de Navidad 2026." />
+  <meta property="og:image:alt" content="Molécula de Fitoquim con forma de árbol de Navidad. Cena de Navidad 2026." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Saira:wdth,wght@75..125,300..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css" />
 </head>
 <body class="bloqueado">
   <canvas id="cielo" aria-hidden="true"></canvas>
   <canvas id="confeti" aria-hidden="true"></canvas>
-  <div id="franjas" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="chorro" aria-hidden="true"></div>
+  <div id="marea" aria-hidden="true">
+    <div class="ola"><svg viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 20Q50 0 100 20T200 20T300 20T400 20T500 20T600 20T700 20T800 20V40H0Z" /></svg></div>
+    <div class="ola"><svg viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 20Q50 0 100 20T200 20T300 20T400 20T500 20T600 20T700 20T800 20V40H0Z" /></svg></div>
+    <div class="ola"><svg viewBox="0 0 800 40" preserveAspectRatio="none"><path d="M0 20Q50 0 100 20T200 20T300 20T400 20T500 20T600 20T700 20T800 20V40H0Z" /></svg></div>
+  </div>
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- PORTADA: el dron en la pista ======================================= -->
+  <!-- PORTADA: el bidón ================================================== -->
   <section id="portada" class="portada noche" aria-label="Portada">
     <img class="portada-logo" src="/assets/fito-logo.png" alt="Fitoquim, agricultura de rendimiento" width="1863" height="340" />
-    <div class="portada-dron" id="dronPortada">
-      <i class="portada-sombra"></i>
-      <span class="cuenta-atras" id="cuentaAtras" aria-hidden="true"></span>
-    </div>
+    <div class="bidon" id="bidon"><i class="bidon-sombra"></i></div>
     <div class="portada-texto">
-      <p class="chip"><span>Plan de vuelo</span><span>Navidad 2026</span></p>
-      <h1>Cena de Navidad <span>2026</span></h1>
-      <p class="portada-para" id="portadaPara">Invitación para <b>todo el equipo</b></p>
-      <button class="btn btn-cian" id="abrir" type="button">Iniciar vuelo
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg>
+      <p class="sobretitulo">Invitación · Cena de Navidad 2026</p>
+      <h1>Fórmula <span>Navidad</span></h1>
+      <p class="portada-para" id="portadaPara">Preparada para <b>todo el equipo</b></p>
+      <button class="btn btn-cian" id="abrir" type="button">Abrir la fórmula
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.6 6-11z" /></svg>
       </button>
     </div>
   </section>
@@ -51,165 +53,142 @@
       <span class="ecualizador" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     </button>
 
-    <!-- HERO (fijado): el dron dibuja un árbol con su ruta de pulverización -->
-    <header class="hero noche escena" id="hero">
+    <!-- HERO (fijado): las gotas forman una molécula con forma de árbol ======= -->
+    <header class="hero noche" id="hero">
       <img class="hero-logo" src="/assets/fito-palabra.png" alt="Fitoquim" width="1863" height="185" />
       <div class="hero-texto">
-        <p class="chip h-in"><span id="bannerFecha">Sáb 19 dic · 19:00</span><span>Navidad 2026</span></p>
-        <h1 class="hero-titulo h-in">Cena de<br />Navidad <span>2026</span></h1>
-        <p class="hero-sub h-in" id="heroSub">Todo el equipo, en un mismo vuelo.</p>
+        <p class="sobretitulo h-in" id="bannerFecha">Sáb 19 dic · 19:00</p>
+        <h1 class="hero-titulo h-in">Cena de Navidad <span>2026</span></h1>
+        <p class="hero-sub h-in" id="heroSub">Una fórmula que solo funciona con todo el equipo.</p>
       </div>
-      <div class="hero-campo" id="campo">
-        <div class="hero-dron" id="dronHero"></div>
-      </div>
-      <p class="hero-cierre" id="heroCierre">Un año de alto rendimiento merece una noche a la&nbsp;altura.</p>
-      <div class="hero-bajar h-in" aria-hidden="true"><span></span><small>Desliza para iniciar el vuelo</small></div>
+      <div class="hero-mol" id="molecula"></div>
+      <p class="hero-cierre" id="heroCierre">Nuestra mejor fórmula: <b>el&nbsp;equipo</b>.</p>
+      <div class="hero-bajar h-in" aria-hidden="true"><span></span><small>Desliza para mezclar la fórmula</small></div>
     </header>
 
-    <div class="franjas-sep" aria-hidden="true"><i></i><i></i><i></i></div>
+    <!-- LA ETIQUETA: toda la invitación es la etiqueta del producto =========== -->
+    <section class="etiqueta-zona" id="etiqueta" aria-label="Etiqueta del producto">
+      <article class="etiqueta">
+        <div class="banda" aria-hidden="true"><i class="banda-fill"></i></div>
 
-    <!-- 01 Checklist de despegue (fijado) -->
-    <section class="checklist claro escena" id="checklist" aria-labelledby="checkTitulo">
-      <div class="cabecera">
-        <p class="chip chip-azul"><span>01</span><span>Checklist de despegue</span></p>
-        <h2 id="checkTitulo">Todo listo para la noche</h2>
-      </div>
-      <div class="medidor" id="medidor"></div>
-      <ul class="lista" id="lista"></ul>
-    </section>
+        <header class="et-cab">
+          <div class="et-marca">
+            <img src="/assets/fito-palabra.png" alt="Fitoquim" width="1863" height="185" />
+            <span>Uso festivo</span>
+          </div>
+          <h2 class="et-producto" id="etProducto">Fórmula Navidad</h2>
+          <p class="et-sub" id="etSub">Concentrado de celebración · 26 EC</p>
+          <dl class="et-meta">
+            <div><dt>Uso exclusivo de</dt><dd id="etUso">Todo el equipo Fitoquim</dd></div>
+            <div><dt>Lote</dt><dd id="etLote">NAV-2026</dd></div>
+            <div><dt>Contenido neto</dt><dd>1 noche</dd></div>
+            <div><dt>Vence</dt><dd>Nunca</dd></div>
+            <div><dt>Presentación</dt><dd>Cena + brindis</dd></div>
+          </dl>
+        </header>
 
-    <!-- 02 Torre de control -->
-    <section class="bloque noche torre" id="torre" aria-labelledby="torreTitulo">
-      <div class="radar-fondo para" data-vel=".2" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="cabecera">
-        <p class="chip"><span>02</span><span>Torre de control</span></p>
-        <h2 id="torreTitulo">Mensaje para todo el equipo</h2>
-      </div>
-      <article class="transmision para" data-vel=".06">
-        <div class="transmision-cab">
-          <span class="en-vivo"><i></i>En línea</span>
-          <span>Canal 19.12 · Torre Fitoquim → <b id="torreDestino">Equipo</b></span>
+        <section class="et-sec" aria-labelledby="tComp">
+          <h3 class="et-tit" id="tComp">Composición garantizada</h3>
+          <ul class="comp" id="comp"></ul>
+          <p class="et-nota">Ingredientes inertes: ninguno. Aquí todos suman.</p>
+        </section>
+
+        <section class="et-sec" aria-labelledby="tNota">
+          <h3 class="et-tit" id="tNota">Recomendación del técnico</h3>
+          <blockquote class="nota">
+            <p class="nota-para" id="notaPara">Para todo el equipo</p>
+            <p class="nota-texto" id="notaTexto"></p>
+            <footer>Ing. Equipo Fitoquim <span>Responsable técnico de la noche</span></footer>
+          </blockquote>
+        </section>
+
+        <section class="et-sec" id="agenda" aria-labelledby="tUso">
+          <h3 class="et-tit" id="tUso">Modo de uso</h3>
+          <div class="dosis">
+            <div><span>Aplicación</span><b id="agFecha">Sábado 19 de diciembre</b></div>
+            <div><span>Hora</span><b id="agHora">19:00</b></div>
+            <div><span>Lugar</span><b id="agLugar">Oficinas de Fitoquim</b><small id="agDir"></small></div>
+            <div><span>Dosis</span><b id="etDosis">1 persona + 1 acompañante</b></div>
+          </div>
+          <div class="carencia">
+            <p class="carencia-tit">Período de carencia <small>Lo que falta para la cena</small></p>
+            <div class="cuenta" id="cuenta" aria-label="Cuenta regresiva">
+              <div><b data-u="d">00</b><span>días</span></div>
+              <div><b data-u="h">00</b><span>horas</span></div>
+              <div><b data-u="m">00</b><span>min</span></div>
+              <div><b data-u="s">00</b><span>seg</span></div>
+            </div>
+          </div>
+          <div class="acciones">
+            <a class="btn btn-azul" id="btnMapa" href="#" target="_blank" rel="noopener">Ver en el mapa</a>
+            <button class="btn btn-borde" id="btnAgendar" type="button" aria-expanded="false">Agendar</button>
+          </div>
+          <div class="agendar-opciones" id="agendarOpciones" hidden>
+            <a id="btnGoogle" href="#" target="_blank" rel="noopener">Google Calendar</a>
+            <button id="btnIcs" type="button">Apple / Outlook (.ics)</button>
+          </div>
+        </section>
+
+        <section class="et-sec" aria-labelledby="tPrec">
+          <h3 class="et-tit" id="tPrec">Precauciones</h3>
+          <ul class="pictos" id="picto"></ul>
+        </section>
+
+        <section class="et-sec" aria-labelledby="tEsp">
+          <h3 class="et-tit" id="tEsp">Instrucción especial</h3>
+          <div class="raspa" id="raspa">
+            <p class="raspa-tit">Tu misión para la noche</p>
+            <p class="mision" id="mision"></p>
+            <canvas id="raspaCanvas" aria-hidden="true"></canvas>
+          </div>
+          <button class="btn-texto" id="raspaBtn" type="button">Mostrar sin raspar</button>
+        </section>
+
+        <section class="et-sec" id="rsvp" aria-labelledby="tRsvp">
+          <h3 class="et-tit" id="tRsvp">Autorización de uso</h3>
+          <p class="rsvp-pregunta" id="rsvpPregunta">¿Autorizas tu asistencia?</p>
+          <form class="rsvp" id="rsvpForm" novalidate>
+            <div class="segmento" role="radiogroup" aria-label="¿Asistirás?">
+              <i class="segmento-fondo" id="segFondo"></i>
+              <label><input type="radio" name="asiste" value="si" checked /><span>Sí, ahí estaré</span></label>
+              <label><input type="radio" name="asiste" value="no" /><span>No podré</span></label>
+            </div>
+            <div class="campo" id="campoAcomp">
+              <span class="campo-label">¿Vienes con alguien?</span>
+              <div class="contador">
+                <button type="button" id="menos" aria-label="Quitar acompañante">−</button>
+                <output id="acomp">0</output>
+                <button type="button" id="mas" aria-label="Agregar acompañante">+</button>
+              </div>
+            </div>
+            <label class="campo">
+              <span class="campo-label" id="mensajeLabel">Observaciones <small>(opcional)</small></span>
+              <textarea id="mensaje" rows="3" maxlength="280"></textarea>
+            </label>
+            <button class="btn btn-azul btn-ancho" id="enviar" type="submit">
+              <span id="enviarTexto">Firmar y confirmar</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-1 4-6 6-6s1 5 3 5 3-3 4-3 1 2 5 2" /></svg>
+            </button>
+          </form>
+          <div class="listo" id="listo" hidden>
+            <div class="sello" id="sello" aria-hidden="true">
+              <span id="selloTexto">Confirmado</span>
+              <small>Fitoquim · 19·12·2026</small>
+            </div>
+            <h4 id="listoTitulo">¡Listo!</h4>
+            <p id="listoTexto"></p>
+            <button class="btn-texto" id="cambiar" type="button">Cambiar mi respuesta</button>
+          </div>
+        </section>
+
+        <div class="toxi" aria-label="Categoría del producto">
+          <p><b>Categoría:</b> altamente festivo</p>
+          <div class="toxi-franjas" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
-        <div class="onda" id="onda" aria-hidden="true"></div>
-        <p class="torre-texto" id="torreTexto"></p>
-        <p class="torre-firma">Cambio y fuera. <b>— Equipo Fitoquim</b></p>
       </article>
     </section>
 
-    <!-- 03 Plan de vuelo (fijado): la tarjeta de embarque gira -->
-    <section class="plan claro escena" id="plan" aria-labelledby="planTitulo">
-      <div class="cabecera">
-        <p class="chip chip-azul"><span>03</span><span>Tu plan de vuelo</span></p>
-        <h2 id="planTitulo">Tu tarjeta de embarque</h2>
-      </div>
-      <div class="plan-escena">
-        <div class="tarjeta-vuelo" id="tarjetaVuelo" role="button" tabindex="0" aria-label="Tarjeta de embarque. Tócala para ver tu misión.">
-          <div class="cara frente">
-            <div class="tv-cab">
-              <img src="/assets/fito-f.png" alt="" width="248" height="179" />
-              <span>Plan de vuelo</span>
-              <b id="vueloN">FQ-1912</b>
-            </div>
-            <div class="tv-cuerpo">
-              <small>Pasajero</small>
-              <p class="tv-pasajero" id="pasajero">Equipo Fitoquim</p>
-              <div class="tv-ruta">
-                <div><small>Desde</small><b>2026</b><span>Todo el año</span></div>
-                <div class="tv-linea"><i></i><span class="tv-dron" id="planDron"></span></div>
-                <div><small>Hacia</small><b>NAV</b><span>Cena de Navidad</span></div>
-              </div>
-              <div class="tv-datos">
-                <div><small>Fecha</small><b id="planFecha">19 DIC</b></div>
-                <div><small>Hora</small><b id="planHora">19:00</b></div>
-                <div><small>Asiento</small><b id="planAsiento">00</b></div>
-              </div>
-            </div>
-            <div class="tv-pie"><span class="codigo" aria-hidden="true"></span><small>Toca para ver tu misión</small></div>
-          </div>
-          <div class="cara dorso">
-            <p class="chip"><span>Misión</span><span>a bordo</span></p>
-            <p class="tv-mision" id="planMision"></p>
-            <small>Guárdala hasta el 19 de diciembre.</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="franjas-sep invertida" aria-hidden="true"><i></i><i></i><i></i></div>
-
-    <!-- 04 Coordenadas -->
-    <section class="bloque noche agenda" id="agenda" aria-labelledby="agendaTitulo">
-      <div class="cabecera">
-        <p class="chip"><span>04</span><span>Coordenadas</span></p>
-        <h2 id="agendaTitulo">Punto de aterrizaje</h2>
-      </div>
-      <article class="tarjeta-noche">
-        <div class="radar" aria-hidden="true"><i class="barrido"></i><b></b></div>
-        <div class="ag-datos">
-          <div><span>Fecha</span><b id="agFecha">Sábado 19 de diciembre</b></div>
-          <div><span>Hora</span><b id="agHora">19:00</b></div>
-          <div><span>Lugar</span><b id="agLugar">Oficinas de Fitoquim</b><small id="agDir"></small></div>
-        </div>
-        <p class="t-menos">T – menos</p>
-        <div class="cuenta" id="cuenta" aria-label="Cuenta regresiva">
-          <div><b data-u="d">00</b><span>días</span></div>
-          <div><b data-u="h">00</b><span>horas</span></div>
-          <div><b data-u="m">00</b><span>min</span></div>
-          <div><b data-u="s">00</b><span>seg</span></div>
-        </div>
-        <div class="acciones">
-          <a class="btn btn-cian" id="btnMapa" href="#" target="_blank" rel="noopener">Ver en el mapa</a>
-          <button class="btn btn-linea" id="btnAgendar" type="button" aria-expanded="false">Agendar</button>
-        </div>
-        <div class="agendar-opciones" id="agendarOpciones" hidden>
-          <a id="btnGoogle" href="#" target="_blank" rel="noopener">Google Calendar</a>
-          <button id="btnIcs" type="button">Apple / Outlook (.ics)</button>
-        </div>
-      </article>
-    </section>
-
-    <!-- 05 Confirmación -->
-    <section class="bloque claro" id="rsvp" aria-labelledby="rsvpTitulo">
-      <div class="cabecera">
-        <p class="chip chip-azul"><span>05</span><span>Confirma tu despegue</span></p>
-        <h2 id="rsvpTitulo">¿Despegamos juntos?</h2>
-      </div>
-      <form class="tarjeta rsvp" id="rsvpForm" novalidate>
-        <div class="segmento" role="radiogroup" aria-label="¿Asistirás?">
-          <i class="segmento-fondo" id="segFondo"></i>
-          <label><input type="radio" name="asiste" value="si" checked /><span>Sí, ahí estaré</span></label>
-          <label><input type="radio" name="asiste" value="no" /><span>No podré</span></label>
-        </div>
-        <div class="campo" id="campoAcomp">
-          <span class="campo-label">¿Vienes con alguien?</span>
-          <div class="contador">
-            <button type="button" id="menos" aria-label="Quitar acompañante">−</button>
-            <output id="acomp">0</output>
-            <button type="button" id="mas" aria-label="Agregar acompañante">+</button>
-          </div>
-        </div>
-        <label class="campo">
-          <span class="campo-label" id="mensajeLabel">Algo que debamos saber <small>(opcional)</small></span>
-          <textarea id="mensaje" rows="3" maxlength="280"></textarea>
-        </label>
-        <div class="deslizar" id="deslizar">
-          <span class="deslizar-texto" id="deslizarTexto">Desliza para confirmar</span>
-          <button class="pulgar" id="pulgar" type="button" aria-label="Enviar respuesta">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg>
-          </button>
-        </div>
-      </form>
-      <div class="tarjeta listo" id="listo" hidden>
-        <svg class="listo-check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" /><path d="M20 33l8 8 16-17" /></svg>
-        <h3 id="listoTitulo">¡Listo!</h3>
-        <p id="listoTexto"></p>
-        <button class="btn-texto" id="cambiar" type="button">Cambiar mi respuesta</button>
-      </div>
-    </section>
-
-    <!-- Pie: el dron trae el regalo -->
     <footer class="pie noche" id="pie">
-      <div class="pie-dron" id="dronPie"></div>
       <img class="pie-logo" src="/assets/fito-logo.png" alt="Fitoquim, agricultura de rendimiento" width="1863" height="340" />
       <p class="pie-frase">Felices fiestas y un 2027 de <b>alto rendimiento</b>.</p>
       <p class="pie-aliados" id="pieAliados"></p>

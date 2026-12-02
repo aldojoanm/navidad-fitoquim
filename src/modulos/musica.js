@@ -1,7 +1,7 @@
 /* "Jingle Bells" (James Lord Pierpont, 1857, dominio público) sintetizado con Web Audio:
    melodía de campanas brillantes, bajo de polca y cascabeles.
    Si config.musica.archivo tiene un MP3, se usa ese archivo.
-   También los efectos: motores del dron, bip del checklist y despegue. */
+   También los efectos: líquido que se vierte, clic de la tapa y golpe del sello. */
 import { C } from "../config.js";
 import { $ } from "./util.js";
 
@@ -106,25 +106,34 @@ function efx() {
   if (fx.state !== "running") fx.resume();
   return fx;
 }
-/* Motores del dron que aceleran y se van */
-export function despegue(seg = 2.6) {
+function ruidoFx(a, seg) {
+  const len = Math.floor(a.sampleRate * seg), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const s = a.createBufferSource(); s.buffer = buf; return s;
+}
+/* Líquido que se vierte: ruido filtrado con "gluglús" */
+export function verter(seg = 1.6) {
   try {
     const a = efx(), t = a.currentTime + .02;
     const out = a.createGain(); out.connect(a.destination);
-    out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(.22, t + .5);
-    out.gain.setValueAtTime(.22, t + seg * .6); out.gain.exponentialRampToValueAtTime(.001, t + seg);
-    const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(2400, t + seg * .7);
-    lp.connect(out);
-    [1, 1.5, 2.02].forEach((m) => {
-      const o = a.createOscillator(); o.type = "sawtooth";
-      o.frequency.setValueAtTime(38 * m, t); o.frequency.exponentialRampToValueAtTime(150 * m, t + seg * .75);
-      const g = a.createGain(); g.gain.value = .25 / m; o.connect(g).connect(lp); o.start(t); o.stop(t + seg + .1);
-    });
-    const len = a.sampleRate * seg, buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-    const s = a.createBufferSource(); s.buffer = buf;
-    const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(3000, t + seg * .7);
-    const gn = a.createGain(); gn.gain.value = .5; s.connect(bp).connect(gn).connect(lp); s.start(t);
+    out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(.35, t + .15);
+    out.gain.setValueAtTime(.35, t + seg * .7); out.gain.exponentialRampToValueAtTime(.001, t + seg);
+    const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 6;
+    for (let k = 0; k < seg; k += .06) bp.frequency.setValueAtTime(350 + Math.random() * 650, t + k);
+    const s = ruidoFx(a, seg); s.connect(bp).connect(out); s.start(t);
+  } catch {}
+}
+/* Golpe seco del sello */
+export function golpe() {
+  try {
+    const a = efx(), t = a.currentTime + .01;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + .18);
+    g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .25);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + .3);
+    const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900;
+    const gn = a.createGain(); gn.gain.setValueAtTime(.4, t); gn.gain.exponentialRampToValueAtTime(.001, t + .08);
+    const s = ruidoFx(a, .1); s.connect(lp).connect(gn).connect(a.destination); s.start(t);
   } catch {}
 }
 /* Bip corto de instrumento */

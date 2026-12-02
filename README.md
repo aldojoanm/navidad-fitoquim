@@ -1,9 +1,9 @@
-# Cena de Navidad 2026 · Fitoquim · invitación digital "Plan de vuelo"
+# Cena de Navidad 2026 · Fitoquim · invitación digital "Fórmula Navidad"
 
 Página para celular con la identidad de Fitoquim (azul, cian y celeste de la marca, logotipo en blanco y
-tipografía Saira ancha). Hilo conductor: la pulverización con drones. El dron despega, su ruta de vuelo
-dibuja un árbol de Navidad sobre el campo y la invitación se recorre como un plan de vuelo.
-Todo con scroll y parallax (GSAP ScrollTrigger con escenas fijadas, MotionPath, DrawSVG, SplitText y Draggable).
+tipografía Saira ancha). Hilo conductor: los agroquímicos. La invitación es un producto: un bidón
+que se abre, una molécula con forma de árbol de Navidad y una etiqueta con todos los datos.
+Todo con scroll (GSAP ScrollTrigger con escena fijada, DrawSVG y SplitText).
 
 ## Correrla
 
@@ -19,17 +19,20 @@ Abrir `http://localhost:5173/?id=gabriela-suarez&demo=1`.
 
 ## Recorrido
 
-1. Portada: el dron espera en la pista con un regalo colgando. «Iniciar vuelo» hace la cuenta 3·2·1,
-   suenan los motores, despega y las tres franjas de la marca barren la pantalla.
-2. Hero (fijado): al bajar, el dron recorre el campo en pasadas de ida y vuelta; su rastro dibuja un árbol
-   de Navidad, se encienden las luces y la estrella. «Un año de alto rendimiento merece una noche a la altura».
-3. 01 · Checklist de despegue (fijado): cada tramo marca un ítem y el indicador sube. Falta solo el invitado
-   (al confirmar, queda al 100 %).
-4. 02 · Torre de control: el mensaje personal llega como transmisión de radio, letra por letra.
-5. 03 · Tu plan de vuelo (fijado): tarjeta de embarque con el nombre; gira y muestra la misión. También se toca.
-6. 04 · Coordenadas: radar, fecha, hora, lugar, cuenta "T – menos", mapa y calendario.
-7. 05 · Confirma tu despegue: se envía deslizando el dron hasta el final.
-8. Pie: el dron llega con el regalo, aliados y saludo.
+1. Portada: un bidón de Fitoquim con la etiqueta "Fórmula Navidad · Para: <nombre>". «Abrir la fórmula»
+   desenrosca la tapa, el bidón se inclina, cae el chorro y tres olas con los colores de la marca llenan la pantalla.
+2. Hero (fijado): al bajar, las gotas caen y se vuelven esferas de adorno con el símbolo de un nutriente
+   (N, P, K, Ca, Mg, S, Zn, Fe, Cu, B). Los enlaces se dibujan como guirnalda, un anillo aromático hace de
+   maceta y la estrella corona la molécula. «Nuestra mejor fórmula: el equipo».
+3. La etiqueta (una sola tarjeta; la banda lateral con los colores de la marca avanza con la lectura):
+   - Cabecera: producto, "uso exclusivo de" con el nombre del invitado, lote, contenido neto.
+   - Composición garantizada: barras que se llenan y porcentajes de broma.
+   - Recomendación del técnico: el mensaje personal; las palabras se encienden al leer.
+   - Modo de uso: fecha, hora, lugar, dosis, "período de carencia" (cuenta regresiva), mapa y calendario.
+   - Precauciones: pictogramas con humor.
+   - Instrucción especial: la misión del invitado, en una raspadita (o con «Mostrar sin raspar»).
+   - Autorización de uso: la confirmación. Al enviar cae un sello "CONFIRMADO".
+4. Pie: logo, saludo y aliados de aplicación con drones.
 
 ## Música
 
@@ -39,14 +42,15 @@ ponerlo en `public/audio/` y escribir la ruta en `src/config.js` → `musica.arc
 ## Ícono y vista previa de WhatsApp
 
 - Ícono: `public/favicon.ico`, `public/favicon.png`, `public/apple-touch-icon.png` (la F con una estrella).
-- Vista previa: `public/og-navidad.jpg` (1200 × 630, sin nombres de invitados).
+- Vista previa: `public/og-navidad.jpg` (1200 × 630, la molécula-árbol, sin nombres de invitados).
 - WhatsApp necesita la dirección completa: se arma con el dominio de `vite.config.js`
   (**CONFIRMAR**: hoy dice https://navidad-fitoquim.publicomagencia.com) o con `SITIO_URL=https://otro npm run build`.
 
 ## Editar contenido
 
-Todo está en `src/config.js`. **Por confirmar:** fecha, hora, lugar y enlace del mapa, aliados
-(Sparytec y DJI Agriculture) y los nombres de los invitados, que son de ejemplo.
+Todo está en `src/config.js`: producto, composición, precauciones, mensajes y misiones.
+**Por confirmar:** fecha, hora, lugar y enlace del mapa, aliados (Sparytec y DJI Agriculture)
+y los nombres de los invitados, que son de ejemplo.
 
 ## Confirmaciones
 
