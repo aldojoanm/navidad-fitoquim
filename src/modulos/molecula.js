@@ -86,3 +86,29 @@ export function moleculaSVG() {
   <path class="enlace enlace-estrella" d="M150 60L150 ${98 - R - 8}"/>
 </svg>`;
 }
+
+/* Pie: guirnalda de esferas-átomo colgando de una cuerda curva */
+export function guirnaldaSVG() {
+  const f = (n) => +n.toFixed(1);
+  const P0 = [-10, 12], P1 = [180, 86], P2 = [370, 12];
+  const en = (t) => [0, 1].map((k) => (1 - t) ** 2 * P0[k] + 2 * (1 - t) * t * P1[k] + t ** 2 * P2[k]);
+  const grads = Object.entries(COLOR).map(([k, [a, b, c]]) =>
+    `<radialGradient id="g-${k}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join("");
+  const bolas = [
+    ["N", "cian", .1, 18], ["P", "oro", .23, 30], ["K", "azul", .36, 16], ["Ca", "celeste", .5, 34],
+    ["Mg", "oro", .64, 18], ["Zn", "azul", .77, 28], ["Fe", "cian", .9, 14]
+  ].map(([s, c, t, largo]) => {
+    const [x, y] = en(t), r = 14;
+    return `<g class="colgante" data-x="${f(x)}" data-y="${f(y)}">
+      <path class="hilo" d="M${f(x)} ${f(y)}V${f(y + largo)}"/>
+      <g transform="translate(${f(x)} ${f(y + largo + r + 4)})">
+        <rect x="-4" y="${-r - 5}" width="8" height="6" rx="1.5" fill="#ffcf5a"/>
+        <circle r="${r}" fill="url(#g-${c})"/>
+        <ellipse cx="-5" cy="-6" rx="4" ry="2.3" fill="rgba(255,255,255,.6)" transform="rotate(-35 -5 -6)"/>
+        <text y="4.5" text-anchor="middle" class="sim ${COLOR[c][3]}">${s}</text>
+      </g>
+    </g>`;
+  }).join("");
+  return `<svg class="guirnalda" viewBox="0 0 360 160" aria-hidden="true"><defs>${grads}</defs>
+    <path class="cuerda" d="M${P0.join(" ")}Q${P1.join(" ")} ${P2.join(" ")}"/>${bolas}</svg>`;
+}

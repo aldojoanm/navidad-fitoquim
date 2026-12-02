@@ -46,8 +46,6 @@ export function prepararEtiqueta() {
     </li>`).join("");
 
   $("#mision").textContent = INV ? INV.mision : C.misionGeneral;
-  const aliados = C.aliados || [];
-  if (aliados.length) $("#pieAliados").innerHTML = `Aplicación aérea con drones junto a nuestros aliados <b>${aliados.map(esc).join(" · ")}</b>`;
 }
 
 export function iniciarEtiqueta() {
@@ -125,8 +123,8 @@ function raspadita() {
     for (let i = 0; i < 260; i++) ctx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
     ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-.05);
     ctx.fillStyle = "#005da9"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = "800 20px Saira, sans-serif"; ctx.fillText("RASPA AQUÍ", 0, -8);
-    ctx.font = "500 12px Saira, sans-serif"; ctx.fillStyle = "rgba(0,58,107,.75)"; ctx.fillText("y descubre tu misión", 0, 14);
+    ctx.font = "800 20px Roboto, sans-serif"; ctx.fillText("RASPA AQUÍ", 0, -8);
+    ctx.font = "500 12px Roboto, sans-serif"; ctx.fillStyle = "rgba(0,58,107,.75)"; ctx.fillText("y descubre tu misión", 0, 14);
     ctx.restore();
   }
   pintar();

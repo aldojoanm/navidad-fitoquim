@@ -1,7 +1,7 @@
 # Cena de Navidad 2026 · Fitoquim · invitación digital "Fórmula Navidad"
 
 Página para celular con la identidad de Fitoquim (azul, cian y celeste de la marca, logotipo en blanco y
-tipografía Saira ancha). Hilo conductor: los agroquímicos. La invitación es un producto: un bidón
+tipografía Roboto). Hilo conductor: los agroquímicos. La invitación es un producto: un bidón
 que se abre, una molécula con forma de árbol de Navidad y una etiqueta con todos los datos.
 Todo con scroll (GSAP ScrollTrigger con escena fijada, DrawSVG y SplitText).
 
@@ -32,7 +32,7 @@ Abrir `http://localhost:5173/?id=gabriela-suarez&demo=1`.
    - Precauciones: pictogramas con humor.
    - Instrucción especial: la misión del invitado, en una raspadita (o con «Mostrar sin raspar»).
    - Autorización de uso: la confirmación. Al enviar cae un sello "CONFIRMADO".
-4. Pie: logo, saludo y aliados de aplicación con drones.
+4. Pie (claro): una guirnalda de esferas-átomo que se mece, "Felices fiestas" y la barra con el logo.
 
 ## Música
 
@@ -49,7 +49,7 @@ ponerlo en `public/audio/` y escribir la ruta en `src/config.js` → `musica.arc
 ## Editar contenido
 
 Todo está en `src/config.js`: producto, composición, precauciones, mensajes y misiones.
-**Por confirmar:** fecha, hora, lugar y enlace del mapa, aliados (Sparytec y DJI Agriculture)
+**Por confirmar:** fecha, hora, lugar y enlace del mapa
 y los nombres de los invitados, que son de ejemplo.
 
 ## Confirmaciones

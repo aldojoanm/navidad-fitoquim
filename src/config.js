@@ -48,9 +48,6 @@ export const C = {
     { icono: "reloj", titulo: "No aplicar con prisa", texto: "La noche se disfruta sin mirar la hora." }
   ],
 
-  // Aliados (aplicación con drones). CONFIRMAR o dejar la lista vacía para ocultarlo.
-  aliados: ["Sparytec", "DJI Agriculture"],
-
   // Sin ?id= en el enlace se usa este mensaje
   mensajeGeneral: "Este año cuidamos miles de hectáreas con la fórmula correcta, pero el ingrediente que hizo la diferencia fue el equipo. Antes de cerrar el 2026 queremos reunirnos en una misma mesa y celebrar a lo grande.",
   misionGeneral: "Trae tu mejor anécdota del campo de este año. La contaremos en el brindis.",

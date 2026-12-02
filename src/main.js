@@ -8,7 +8,7 @@ import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { $, $$, DEMO, INV, reduce } from "./modulos/util.js";
 import { estallido, iniciarCielo } from "./modulos/cielo.js";
 import { iniciarPortada } from "./modulos/portada.js";
-import { moleculaSVG } from "./modulos/molecula.js";
+import { guirnaldaSVG, moleculaSVG } from "./modulos/molecula.js";
 import { iniciarEtiqueta, prepararEtiqueta } from "./modulos/etiqueta.js";
 import { iniciarAgenda } from "./modulos/agenda.js";
 import { iniciarRsvp } from "./modulos/rsvp.js";
@@ -23,6 +23,7 @@ if (INV) {
 }
 
 $("#molecula").innerHTML = moleculaSVG();
+$("#guirnalda").innerHTML = guirnaldaSVG();
 iniciarCielo();
 prepararEtiqueta();
 iniciarAgenda();
@@ -98,7 +99,23 @@ function montarScroll() {
   $$(".atomo-halo").forEach((h) => gsap.to(h, { attr: { r: 30 }, duration: gsap.utils.random(.9, 1.6), yoyo: true, repeat: -1, ease: "sine.inOut", delay: Math.random() }));
 
   iniciarEtiqueta();
-  gsap.from(".pie > *", { y: 24, opacity: 0, stagger: .1, duration: .8, ease: "power3.out", scrollTrigger: { trigger: "#pie", start: "top 80%", once: true } });
+  /* Pie: la cuerda se tiende, caen las esferas y se quedan meciéndose */
+  const colgantes = $$(".colgante");
+  gsap.set(".cuerda", { drawSVG: "0%" });
+  gsap.set(colgantes, { y: -60, opacity: 0 });
+  ScrollTrigger.create({
+    trigger: "#pie", start: "top 85%", once: true,
+    onEnter: () => {
+      gsap.timeline()
+        .to(".cuerda", { drawSVG: "100%", duration: 1, ease: "power2.inOut" })
+        .to(colgantes, { y: 0, opacity: 1, duration: .9, stagger: .09, ease: "bounce.out" }, .3)
+        .from(".pie-cuerpo > *", { y: 24, opacity: 0, stagger: .12, duration: .8, ease: "power3.out" }, .4);
+      colgantes.forEach((g, i) => gsap.fromTo(g, { rotation: -5 }, {
+        rotation: 5, svgOrigin: `${g.dataset.x} ${g.dataset.y}`, duration: 1.4 + (i % 3) * .3,
+        yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1.2 + i * .1
+      }));
+    }
+  });
   ScrollTrigger.refresh();
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   addEventListener("load", () => ScrollTrigger.refresh());
