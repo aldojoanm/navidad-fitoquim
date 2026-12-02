@@ -54,13 +54,18 @@ export function iniciarPortada(alAbrir) {
     .from(".portada-logo", { y: -16, opacity: 0, duration: .7, ease: "power3.out" })
     .from(svg, { y: 120, rotation: 8, opacity: 0, duration: 1.1, ease: "back.out(1.4)" }, "<.1")
     .from(".bidon-sombra", { scale: .3, opacity: 0, duration: 1, ease: "power3.out" }, "<.2")
-    .from(".portada-texto > *", { y: 22, opacity: 0, duration: .7, stagger: .08, ease: "power3.out" }, "-=.7");
+    /* fromTo con valores explícitos: el botón tiene transición CSS y un .from lo dejaba invisible */
+    .fromTo(".portada-texto > *", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .08, ease: "power3.out", clearProps: "transform,opacity" }, "-=.7")
+    .add(() => $("#abrir").classList.add("latir"));
   /* El bidón se mece; un brillo cruza la etiqueta de vez en cuando */
   const vaiven = gsap.to(svg, { rotation: -2, transformOrigin: "50% 100%", duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.4 });
   const brillo = gsap.fromTo(".bidon-brillo", { x: -90 }, { x: 190, duration: 1.3, ease: "power2.inOut", repeat: -1, repeatDelay: 2.4, delay: 1.6 });
 
   let abierta = false;
-  $("#abrir").addEventListener("click", () => {
+  /* Se abre con el botón o tocando el bidón */
+  $("#abrir").addEventListener("click", abrir);
+  cont.addEventListener("click", abrir);
+  function abrir() {
     if (abierta) return;
     abierta = true;
     vibrar(20);
@@ -89,7 +94,7 @@ export function iniciarPortada(alAbrir) {
       .call(fin, null, 3.2)
       .to(".ola", { yPercent: -110, duration: .9, stagger: .1, ease: "power2.in" }, 3.25)
       .set("#marea", { autoAlpha: 0 });
-  });
+  }
 
   /* El chorro sale de la boca del bidón (ya inclinado) y cae recto hasta el piso */
   function chorro() {

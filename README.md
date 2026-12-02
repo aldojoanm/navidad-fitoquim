@@ -19,7 +19,7 @@ Abrir `http://localhost:5173/?id=gabriela-suarez&demo=1`.
 
 ## Recorrido
 
-1. Portada: un bidón de Fitoquim con la etiqueta "Fórmula Navidad · Para: <nombre>". «Abrir la fórmula»
+1. Portada: un bidón de Fitoquim con la etiqueta "Fórmula Navidad · Para: <nombre>". «Abrir invitación» (o tocar el bidón)
    desenrosca la tapa, el bidón se inclina, cae el chorro y tres olas con los colores de la marca llenan la pantalla.
 2. Hero (fijado): al bajar, las gotas caen y se vuelven esferas de adorno con el símbolo de un nutriente
    (N, P, K, Ca, Mg, S, Zn, Fe, Cu, B). Los enlaces se dibujan como guirnalda, un anillo aromático hace de

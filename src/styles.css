@@ -136,7 +136,14 @@ p { text-wrap: pretty; }
 .portada-para { color: rgba(255, 255, 255, .8); font-size: 14px; }
 .portada-para b { font-weight: 500; }
 .portada-para b { color: #fff; }
-.portada .btn { margin-top: 8px; width: 100%; max-width: 300px; }
+.portada .btn { margin-top: 8px; width: 100%; max-width: 300px; min-height: 54px; font-size: 15px; }
+.portada .btn.latir { animation: latir 1.8s ease-out infinite; }
+@keyframes latir {
+  0% { box-shadow: 0 0 0 0 rgba(0, 178, 222, .7); }
+  70%, 100% { box-shadow: 0 0 0 16px rgba(0, 178, 222, 0); }
+}
+.portada-ayuda { color: rgba(255, 255, 255, .55); font-size: 12px; }
+.bidon { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* Invitación ------------------------------------------------------------ */
 #inv { overflow-x: clip; }
