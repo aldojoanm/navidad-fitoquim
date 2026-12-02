@@ -209,8 +209,8 @@ p { text-wrap: pretty; }
 }
 .et-marca img { width: 120px; height: auto; }
 .et-marca span { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--celeste); }
-.et-producto { font-size: 30px; line-height: 1; text-transform: uppercase; }
-.et-sub { margin-top: 8px; font: 500 11.5px var(--mono); letter-spacing: .04em; color: var(--azul); text-transform: uppercase; }
+.et-producto { text-align: center; font-size: 30px; line-height: 1; text-transform: uppercase; }
+.et-sub { text-align: center; margin-top: 8px; font: 500 11.5px var(--mono); letter-spacing: .04em; color: var(--azul); text-transform: uppercase; }
 .et-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 18px; background: var(--borde); border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; }
 .et-meta div { background: var(--papel); padding: 9px 11px; }
 .et-meta div:first-child { grid-column: 1 / -1; }
@@ -220,7 +220,7 @@ p { text-wrap: pretty; }
 
 .et-sec { padding: 28px 20px 30px; border-bottom: 1px solid var(--borde); }
 .et-tit {
-  display: block; margin: 0 -20px 20px; padding: 9px 20px;
+  display: block; margin: 0 -20px 20px; padding: 9px 20px; text-align: center;
   background: var(--tinta); color: #fff; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
 }
 .et-nota { margin-top: 14px; font-size: 13px; color: var(--suave); font-style: italic; }
@@ -288,7 +288,7 @@ p { text-wrap: pretty; }
 #raspaBtn { display: block; margin: 8px auto 0; font-size: 13px; color: var(--suave); }
 
 /* Autorización de uso (confirmación) */
-.rsvp-pregunta { font-size: 19px; font-weight: 500; color: var(--tinta); line-height: 1.15; margin-bottom: 18px; text-wrap: balance; }
+.rsvp-pregunta { text-align: center; font-size: 19px; font-weight: 500; color: var(--tinta); line-height: 1.15; margin-bottom: 18px; text-wrap: balance; }
 .rsvp { display: grid; gap: 20px; }
 .segmento { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--hielo); border-radius: 999px; padding: 4px; }
 .segmento-fondo { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--azul); }
@@ -346,7 +346,7 @@ textarea::placeholder { color: #93a7b5; }
 .guirnalda .sim.osc { fill: #062440; }
 .guirnalda .sim.clr { fill: #fff; }
 .pie-cuerpo { max-width: var(--ancho); margin: -14px auto 0; padding: 0 26px 40px; }
-.pie-felices { font-size: 40px; font-weight: 300; line-height: 1; letter-spacing: -.02em; color: var(--tinta); }
+.pie-felices { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--tinta); }
 .pie-frase { margin-top: 10px; font-size: 17px; font-weight: 400; line-height: 1.25; color: var(--texto); max-width: 300px; }
 .pie-frase b { font-weight: 500; color: var(--azul); }
 .pie-firma { margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--borde); font: 400 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
