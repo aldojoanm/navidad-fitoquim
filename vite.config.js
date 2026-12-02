@@ -1,10 +1,10 @@
 import { defineConfig } from "vite";
 
 /* WhatsApp necesita la imagen de vista previa con dirección completa (https://…).
-   En Netlify y Vercel la dirección del sitio se toma sola al compilar;
-   en otro hosting, definir SITIO_URL=https://tu-dominio antes de "npm run build". */
+   No se usa la URL de Netlify: ahí figura un dominio propio que no existe;
+   para otro dominio, definir SITIO_URL=https://tu-dominio antes de "npm run build". */
 const sitio = (
-  process.env.SITIO_URL || process.env.URL ||
+  process.env.SITIO_URL ||
     "https://navidad-fitoquim.netlify.app"
 ).replace(/\/$/, "");
 
