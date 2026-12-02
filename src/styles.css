@@ -345,9 +345,9 @@ textarea::placeholder { color: #93a7b5; }
 .guirnalda .sim { font: 600 10.5px "Roboto", sans-serif; }
 .guirnalda .sim.osc { fill: #062440; }
 .guirnalda .sim.clr { fill: #fff; }
-.pie-cuerpo { max-width: var(--ancho); margin: -14px auto 0; padding: 0 26px 40px; }
-.pie-felices { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--tinta); }
-.pie-frase { margin-top: 10px; font-size: 17px; font-weight: 400; line-height: 1.25; color: var(--texto); max-width: 300px; }
+.pie-cuerpo { max-width: var(--ancho); margin: -14px auto 0; padding: 0 22px 40px; text-align: center; }
+.pie-felices { white-space: nowrap; font-size: clamp(28px, 9.4vw, 40px); font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--tinta); }
+.pie-frase { margin: 10px auto 0; font-size: 17px; font-weight: 400; line-height: 1.25; color: var(--texto); max-width: 300px; }
 .pie-frase b { font-weight: 500; color: var(--azul); }
 .pie-firma { margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--borde); font: 400 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
 .pie-barra {
