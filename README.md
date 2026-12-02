@@ -44,7 +44,7 @@ ponerlo en `public/audio/` y escribir la ruta en `src/config.js` → `musica.arc
 - Ícono: `public/favicon.ico`, `public/favicon.png`, `public/apple-touch-icon.png` (la F con una estrella).
 - Vista previa: `public/og-navidad.jpg` (1200 × 630, la molécula-árbol, sin nombres de invitados).
 - WhatsApp necesita la dirección completa: se arma con el dominio de `vite.config.js`
-  (**CONFIRMAR**: hoy dice https://navidad-fitoquim.publicomagencia.com) o con `SITIO_URL=https://otro npm run build`.
+  (hoy https://navidad-fitoquim.netlify.app) o con `SITIO_URL=https://otro npm run build`.
 
 ## Editar contenido
 

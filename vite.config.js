@@ -4,8 +4,8 @@ import { defineConfig } from "vite";
    En Netlify y Vercel la dirección del sitio se toma sola al compilar;
    en otro hosting, definir SITIO_URL=https://tu-dominio antes de "npm run build". */
 const sitio = (
-  process.env.SITIO_URL ||
-    "https://navidad-fitoquim.publicomagencia.com"   // CONFIRMAR: dominio de la invitación
+  process.env.SITIO_URL || process.env.URL ||
+    "https://navidad-fitoquim.netlify.app"
 ).replace(/\/$/, "");
 
 export default defineConfig({
